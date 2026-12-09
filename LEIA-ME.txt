@@ -1,0 +1,43 @@
+GESTOR ESTOQUE PRO — VERSÃO REALMENTE INTEGRADA AO MYSQL
+
+Esta versão substitui a versão antiga que guardava dados no navegador.
+Produtos, fornecedores e movimentações passam a ser lidos e gravados no MySQL.
+
+INSTALAÇÃO:
+1. Faça cópia da pasta atual.
+2. No XAMPP, inicie Apache e MySQL.
+3. Coloque TODOS os arquivos desta pasta em C:\xampp\htdocs\gestor-estoque\
+   (substitua o gestor_estoque_pro.php antigo e adicione api.php e db.php).
+4. O banco deve se chamar gestor_estoque.
+5. Se já importou as tabelas do pacote anterior, não importe database.sql novamente.
+   A estrutura esperada:
+   products: id, code, name, category, brand, supplier_id, cost, price,
+             quantity, min_quantity, active
+   suppliers: id, name, document, phone, email, address
+   movements: id, product_id, movement_type, quantity, previous_quantity,
+              new_quantity, note, created_at
+6. Abra db.php e ajuste host, banco, usuário e senha do MySQL.
+   XAMPP padrão: host 127.0.0.1, banco gestor_estoque, usuário root, senha vazia.
+7. Acesse pelo Apache:
+   http://localhost/gestor-estoque/gestor_estoque_pro.php
+
+TESTE:
+- Cadastre um fornecedor e um produto.
+- No phpMyAdmin > gestor_estoque > products, atualize a tabela.
+- O produto deverá aparecer em products.
+- Registre uma entrada/saída e confira movements e products.quantity.
+
+SE DER ERRO:
+- Confira se Apache e MySQL estão ativos.
+- Confira PDO MySQL habilitado no PHP.
+- Confira credenciais em db.php.
+- Veja o log de erros do Apache/PHP no XAMPP.
+- A tela exibirá erro se a API não conseguir gravar.
+
+PRODUTOS DA VERSÃO ANTIGA:
+Produtos que ficaram no localStorage do navegador não são migrados automaticamente.
+Cadastre-os novamente na versão integrada ou solicite uma rotina de importação.
+
+SEGURANÇA:
+Esta versão ainda não implementa autenticação. Não exponha publicamente sem login,
+HTTPS e usuário MySQL com permissões restritas.
